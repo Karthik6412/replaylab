@@ -1,0 +1,26 @@
+flowchart TB
+    H["Bounded exhaustive histories<br/>Six canonical types · depth 1–4"]
+    R["Independently derived reference states"]
+    H --> R
+    subgraph M["Model-based verification"]
+        E["Naive and corrected computed transitions"]
+        I["Invariant checks"]
+        C["Shortest counterexamples and trace views"]
+        E --> I --> C
+    end
+    subgraph P["End-to-end persisted-state verification"]
+        F["Synthetic raw fixtures<br/>Three schemas · A+B and C+B"]
+        N["Generic normalization<br/>Declarative source contracts and operation authorization"]
+        X["Naive and corrected ingestion executors"]
+        S["Transactional state persistence<br/>Lakebase PostgreSQL"]
+        V["Compare persisted state with reference"]
+        O["Persisted experiment results and reporting view"]
+        F --> N --> X --> S --> V --> O
+    end
+    H --> E
+    H --> F
+    R --> I
+    R --> V
+    C --> A["Private Databricks application"]
+    O --> A
+    A -. "Reviewed synthetic snapshot" .-> D["Public Vercel interactive demo<br/>Static files · no live database connection"]

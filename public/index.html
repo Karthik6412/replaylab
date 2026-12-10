@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ReplayLab — a static interactive snapshot of verified synthetic Databricks Lakebase results.">
+  <title>ReplayLab — Verified ingestion replay testing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ReplayLab home">replaylab</a>
+    <span class="status"><span aria-hidden="true"></span> Verified snapshot</span>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="eyebrow">Stateful ingestion reliability testing</div>
+      <h1 id="hero-title">Can your ingestion pipeline survive a replay?</h1>
+      <p class="lede">What happens when a vendor resends old data after someone has opted out?</p>
+      <div class="hero-finding">
+        <p class="finding-title">In <strong>40.2%</strong> of naive failures, the output looked correct. The database was still wrong.</p>
+        <p>In 830 of 2,064 failed checks, eligibility matched the expected result even though the stored state was wrong.</p>
+      </div>
+      <p class="hero-context">ReplayLab tests how ingestion pipelines handle stale, duplicate, and out-of-order deliveries. It checks what the database stored after each history.</p>
+      <div class="snapshot-note" role="note">
+        <strong>Public demo:</strong> this is an interactive snapshot of verified synthetic results produced on Databricks Lakebase. It does not execute SQL or database transactions live.
+      </div>
+
+      <div class="metrics" aria-label="Verified result summary">
+        <article><strong>1,554</strong><span>logical histories</span></article>
+        <article><strong>23,640</strong><span>raw deliveries</span></article>
+        <article><strong>6,216</strong><span>persisted states</span></article>
+      </div>
+
+      <div class="comparison" aria-label="Executor comparison">
+        <div class="bar-row">
+          <div class="bar-label"><span>Naive executor</span><span>2,064 failures</span></div>
+          <div class="bar" role="img" aria-label="Naive executor: 1,044 passed and 2,064 failed out of 3,108 states">
+            <span class="pass" style="width:33.59%"></span><span class="fail" style="width:66.41%"></span>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Corrected executor</span><span>0 failures</span></div>
+          <div class="bar" role="img" aria-label="Corrected executor: all 3,108 states passed"><span class="pass" style="width:100%"></span></div>
+        </div>
+        <p class="method-note">The A + B and C + B configurations each supplied 11,820 raw deliveries across three fictional vendor schemas. Deliveries are counted once per run. Both executors are included in the persisted-state checks. Maximum history depth: 4.</p>
+      </div>
+    </section>
+
+    <section class="counterexample band" aria-labelledby="counterexample-title">
+      <div class="shell">
+        <div class="section-kicker">Model-based counterexample</div>
+        <h2 id="counterexample-title">When historical data resurrects revoked consent</h2>
+        <p class="section-intro">An older delivery makes the naive executor restore eligibility. The corrected executor keeps the revocation. Use the controls to see how both arrived at that point.</p>
+
+        <div class="controls" role="group" aria-label="Counterexample step">
+          <button class="step-button" data-step="0" aria-pressed="false">01 · Revoke v2</button>
+          <button class="step-button active" data-step="1" aria-pressed="true">02 · Replay v1</button>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="event-card">
+            <span class="card-label">Delivery</span>
+            <h3 id="event-name">SUBSCRIBE</h3>
+            <dl>
+              <div><dt>Version</dt><dd id="event-version">1</dd></div>
+              <div><dt>Intent</dt><dd id="event-intent">Replay older state</dd></div>
+            </dl>
+          </article>
+
+          <article class="state-card naive failed" aria-live="polite">
+            <span class="card-label">Naive executor</span>
+            <h3 id="naive-decision">Eligible</h3>
+            <p id="naive-detail">Version regressed to 1</p>
+            <span id="naive-verdict" class="verdict bad">Invariant violated</span>
+          </article>
+
+          <article class="state-card corrected" aria-live="polite">
+            <span class="card-label">Corrected executor</span>
+            <h3 id="corrected-decision">Blocked</h3>
+            <p id="corrected-detail">Version 2 preserved</p>
+            <span class="verdict ok">Invariant maintained</span>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="shell engineering" aria-labelledby="engineering-title">
+      <div class="section-kicker">Under the hood</div>
+      <h2 id="engineering-title">Three vendor schemas. Two tested configurations.</h2>
+      <p class="section-intro">Lakebase tested Vendor A with Vendor B, then Vendor C with Vendor B. These are the operation and version fields from the three fictional source contracts.</p>
+
+      <div class="config-switcher" role="group" aria-label="Fictional vendor configuration">
+        <button class="config-button active" data-config="a" aria-pressed="true">Vendor A + B</button>
+        <button class="config-button" data-config="c" aria-pressed="false">Vendor C + B</button>
+      </div>
+      <div class="config-card" aria-live="polite">
+        <div id="vendor-a-contract">
+          <h3>Vendor A</h3>
+          <dl>
+            <dt>Operation field:</dt><dd><code>action</code></dd>
+            <dt>Version field:</dt><dd><code>revision</code></dd>
+          </dl>
+        </div>
+        <div id="vendor-c-contract" hidden>
+          <h3>Vendor C</h3>
+          <dl>
+            <dt>Operation field:</dt><dd><code>preference_event</code></dd>
+            <dt>Version field:</dt><dd><code>event_revision</code></dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Vendor B</h3>
+          <dl>
+            <dt>Operation field:</dt><dd><code>status</code></dd>
+            <dt>Version field:</dt><dd><code>sequence_number</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pipeline" aria-label="ReplayLab verification pipeline">
+        <div>Synthetic event catalog</div><span aria-hidden="true">→</span><div>Bounded history generator</div><span aria-hidden="true">→</span><div>Transactional executors</div><span aria-hidden="true">→</span><div>Database state checks</div><span aria-hidden="true">→</span><div>Shortest counterexamples</div>
+      </div>
+
+      <details>
+        <summary>Method and reproducibility notes</summary>
+        <div class="details-body">
+          <p>The same 1,554 histories were evaluated for each configuration and executor. Each persisted-state check compares the result with the reference model. The replay timeline comes from the separate model-based verification.</p>
+          <p>The experiment establishes correctness only inside the explored input bounds. It is not a proof for arbitrary histories, production workloads, concurrency schedules, or failure modes outside the modeled invariants.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div class="project-credit">
+      <p><strong>ReplayLab demo by Karthik Subramanian</strong></p>
+      <p>The original team project placed third at the Databricks × Minerva hackathon. Karthik extended it afterward into this synthetic verification demo.</p>
+      <nav aria-label="Author profiles">
+        <a href="https://www.linkedin.com/in/karthik-subramanian1531">LinkedIn</a>
+        <a href="https://github.com/Karthik6412">GitHub</a>
+      </nav>
+    </div>
+    <span>Databricks Lakebase · PostgreSQL · run recorded Dec 10, 2026</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1120" viewBox="0 0 820 1120" role="img" aria-labelledby="title desc">
+  <title id="title">ReplayLab verification architecture</title>
+  <desc id="desc">Bounded histories feed two verification paths. Model verification compares computed transitions with independent reference states and picks the shortest counterexamples. End-to-end verification normalizes synthetic vendor payloads under source contracts, persists PostgreSQL state through naive and corrected executors, and compares it with the same reference states. Private reporting and a static public snapshot consume the results.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M2 2l7 4-7 4" fill="none" stroke="#91a5bc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #edf4fb }
+    .title { font-size: 55px; font-weight: 700; letter-spacing: -2px }
+    .subtitle { font-size: 23px; fill: #b9c9da }
+    .kicker { font-size: 16px; font-weight: 700; letter-spacing: 1.8px; fill: #8abdfb }
+    .lane { font-size: 22px; font-weight: 700 }
+    .label { font-size: 21px; font-weight: 700 }
+    .detail { font-size: 18px; fill: #b9c9da }
+    .box { fill: #162230; stroke: #354b62; stroke-width: 1.4 }
+    .wire { fill: none; stroke: #91a5bc; stroke-width: 1.8; marker-end: url(#arrow) }
+    .branch { fill: none; stroke: #91a5bc; stroke-width: 1.8 }
+  </style>
+  <rect width="820" height="1120" fill="#0b121c"/>
+  <text x="35" y="53" class="kicker">VERIFICATION ARCHITECTURE</text>
+  <text x="33" y="114" class="title">ReplayLab</text>
+  <text x="35" y="150" class="subtitle">One shared reference. Two verification paths.</text>
+
+  <rect x="34" y="181" width="752" height="80" rx="14" class="box"/>
+  <text x="410" y="215" class="label" text-anchor="middle">Bounded exhaustive history generation</text>
+  <text x="410" y="242" class="detail" text-anchor="middle">6 canonical event types · depth 1–4 · 1,554 histories</text>
+
+  <rect x="34" y="294" width="356" height="537" rx="18" fill="#0e1826" stroke="#2f527c" stroke-width="1.5"/>
+  <rect x="430" y="294" width="356" height="537" rx="18" fill="#0e1d21" stroke="#306357" stroke-width="1.5"/>
+  <path d="M410 261v16H212v14" class="wire"/>
+  <path d="M410 277h198v14" class="wire"/>
+  <text x="55" y="333" class="lane" fill="#9ec9ff" style="fill:#9ec9ff">Model-based checks</text>
+  <text x="451" y="333" class="lane" fill="#9be3cf" style="fill:#9be3cf">Persisted-state checks</text>
+
+  <rect x="53" y="357" width="318" height="65" rx="11" class="box"/>
+  <text x="212" y="385" class="label" text-anchor="middle">Naive + corrected</text>
+  <text x="212" y="409" class="detail" text-anchor="middle">Computed state transitions</text>
+  <rect x="449" y="357" width="318" height="65" rx="11" class="box"/>
+  <text x="608" y="385" class="label" text-anchor="middle">3 synthetic vendor schemas</text>
+  <text x="608" y="409" class="detail" text-anchor="middle">Raw fixtures: A+B and C+B</text>
+  <path d="M608 422v23" class="wire"/>
+
+  <rect x="449" y="447" width="318" height="72" rx="11" class="box"/>
+  <text x="608" y="476" class="label" text-anchor="middle">Declarative source contracts</text>
+  <text x="608" y="501" class="detail" text-anchor="middle">Normalize + authorize operations</text>
+  <path d="M608 519v21" class="wire"/>
+
+  <rect x="449" y="542" width="318" height="74" rx="11" class="box"/>
+  <text x="608" y="573" class="label" text-anchor="middle">Naive + corrected</text>
+  <text x="608" y="598" class="detail" text-anchor="middle">Transactional Lakebase PostgreSQL</text>
+
+  <rect x="53" y="461" width="318" height="71" rx="11" fill="#23251e" stroke="#675a38" stroke-width="1.4"/>
+  <text x="212" y="492" class="label" text-anchor="middle">Independent reference states</text>
+  <text x="212" y="517" class="detail" text-anchor="middle">Expected state for each history</text>
+  <path d="M212 532v115" class="wire"/>
+  <path d="M371 496h45v134h133v17" class="wire"/>
+  <path d="M53 390H43v208h77v49" class="wire"/>
+  <path d="M626 616v31" class="wire"/>
+
+  <rect x="53" y="649" width="318" height="65" rx="11" class="box"/>
+  <text x="212" y="677" class="label" text-anchor="middle">Invariant verification</text>
+  <text x="212" y="701" class="detail" text-anchor="middle">Computed state vs. reference</text>
+  <rect x="449" y="649" width="318" height="65" rx="11" class="box"/>
+  <text x="608" y="677" class="label" text-anchor="middle">Persisted state vs. reference</text>
+  <text x="608" y="701" class="detail" text-anchor="middle">Consent · version · exclusion</text>
+  <path d="M212 714v24" class="wire"/>
+  <path d="M608 714v24" class="wire"/>
+  <rect x="53" y="740" width="318" height="63" rx="11" class="box"/>
+  <text x="212" y="766" class="label" text-anchor="middle">Shortest counterexamples</text>
+  <text x="212" y="790" class="detail" text-anchor="middle">Verification and trace views</text>
+  <rect x="449" y="740" width="318" height="63" rx="11" class="box"/>
+  <text x="608" y="766" class="label" text-anchor="middle">Persisted experiment results</text>
+  <text x="608" y="790" class="detail" text-anchor="middle">Lakebase reporting views</text>
+
+  <path d="M212 803v44h198v20" class="wire"/>
+  <path d="M608 803v44H410" class="branch"/>
+  <rect x="34" y="869" width="752" height="72" rx="14" class="box"/>
+  <text x="57" y="900" class="label">Private Databricks app</text>
+  <text x="57" y="925" class="detail">Reads model and persisted experiment results</text>
+  <path d="M410 941v43" class="wire" stroke-dasharray="5 5"/>
+  <text x="430" y="969" class="detail">Reviewed synthetic snapshot</text>
+
+  <rect x="34" y="987" width="752" height="88" rx="14" fill="#151d30" stroke="#7169a1" stroke-width="1.5"/>
+  <text x="57" y="1024" class="label">Public Vercel demo</text>
+  <text x="57" y="1053" class="detail">Static interactive page · no live Lakebase connection</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="840" viewBox="0 0 720 840" role="img" aria-labelledby="title desc">
+  <title id="title">ReplayLab: two ways to verify ingestion</title>
+  <desc id="desc">The same 1,554 synthetic histories and independent reference feed model checks and Lakebase persisted-state checks. The private app reads the results, and a reviewed static snapshot is published on Vercel.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="8" markerHeight="8" refX="10" refY="6" orient="auto">
+      <path d="M2 2l7 4-7 4" fill="none" stroke="#91a5bc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #edf4fb }
+    .title { font-size: 63px; font-weight: 700; letter-spacing: -2px }
+    .label { font-size: 31px; font-weight: 700 }
+    .detail { font-size: 24px; fill: #b9c9da }
+    .tag { font-size: 22px; font-weight: 700; letter-spacing: 1px; fill: #8abdfb }
+    .wire { fill: none; stroke: #91a5bc; stroke-width: 2; marker-end: url(#arrow) }
+    .branch { fill: none; stroke: #91a5bc; stroke-width: 2 }
+  </style>
+  <rect width="720" height="840" fill="#0b121c"/>
+  <text x="38" y="57" class="tag">INGESTION VERIFICATION</text>
+  <text x="34" y="126" class="title">ReplayLab</text>
+  <text x="38" y="167" class="detail">One shared reference. Two verification paths.</text>
+
+  <rect x="36" y="206" width="648" height="88" rx="16" fill="#162230" stroke="#354b62" stroke-width="1.5"/>
+  <text x="60" y="245" class="label">1,554 synthetic histories</text>
+  <text x="60" y="276" class="detail">6 event types · up to 4 deliveries per history</text>
+  <path d="M360 294v22H190v23" class="wire"/>
+  <path d="M360 316h170v23" class="wire"/>
+
+  <rect x="36" y="343" width="307" height="196" rx="16" fill="#0e1826" stroke="#5280b5" stroke-width="1.5"/>
+  <text x="57" y="385" class="label" style="fill:#9ec9ff">Model checks</text>
+  <text x="57" y="424" class="detail">Compare computed</text>
+  <text x="57" y="455" class="detail">state to the reference.</text>
+  <text x="57" y="500" class="detail">Find shortest failures.</text>
+
+  <rect x="377" y="343" width="307" height="196" rx="16" fill="#0e1d21" stroke="#4d8d7e" stroke-width="1.5"/>
+  <text x="398" y="385" class="label" style="fill:#9be3cf">Database checks</text>
+  <text x="398" y="424" class="detail">Replay A+B and C+B.</text>
+  <text x="398" y="462" class="detail">Compare persisted</text>
+  <text x="398" y="493" class="detail">state to the reference.</text>
+
+  <path d="M190 539v29h170v19" class="wire"/>
+  <path d="M530 539v29H360" class="branch"/>
+  <rect x="36" y="590" width="648" height="82" rx="16" fill="#162230" stroke="#354b62" stroke-width="1.5"/>
+  <text x="60" y="627" class="label">Private Databricks app</text>
+  <text x="60" y="658" class="detail">Reads verification results from Lakebase</text>
+
+  <path d="M360 672v42" class="wire" stroke-dasharray="5 5"/>
+  <rect x="36" y="719" width="648" height="85" rx="16" fill="#181d32" stroke="#867db6" stroke-width="1.5"/>
+  <text x="60" y="756" class="label">Public Vercel demo</text>
+  <text x="60" y="787" class="detail">Static snapshot of verified synthetic results</text>
+</svg>
